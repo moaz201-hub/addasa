@@ -1,0 +1,114 @@
+<div *ngIf="!item" class="min-h-[70vh] flex flex-col items-center justify-center text-center px-5">
+  <h1 class="text-4xl font-extrabold mb-3">المقال غير موجود</h1>
+  <p class="text-neutral-400 mb-6">لم نتمكن من العثور على المقال المطلوب.</p>
+  <a routerLink="/blog" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-2.5 rounded-full font-bold text-sm">العودة للمدونة</a>
+</div>
+
+<div *ngIf="item">
+  <section class="relative min-h-[380px] flex items-end py-12 bg-cover bg-center" [style.backgroundImage]="'url(' + item.image + ')'">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-[#0a0a0a]/45"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-5 w-full">
+      <div class="flex gap-2 text-neutral-300 text-xs mb-4 flex-wrap">
+        <a routerLink="/" class="hover:text-white">الرئيسية</a>
+        <span>/</span>
+        <a routerLink="/blog" class="hover:text-white">المدونة</a>
+        <span>/</span>
+        <span class="text-orange-400">{{ item.category }}</span>
+      </div>
+
+      <div class="flex items-center gap-3.5 mb-3.5 flex-wrap">
+        <span class="bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full">{{ item.category }}</span>
+        <span class="text-xs text-neutral-300">{{ item.date }}</span>
+        <span class="text-xs text-neutral-300">{{ item.readTime }}</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-5 max-w-3xl leading-tight">{{ item.title }}</h1>
+
+      <div class="flex items-center gap-3">
+        <img [src]="item.author.avatar" [alt]="item.author.name" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+        <div>
+          <div class="font-bold text-sm">{{ item.author.name }}</div>
+          <div class="text-neutral-300 text-xs">{{ item.author.role }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-5 py-12 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
+    <div>
+      <div class="bg-orange-500/10 border-r-4 border-orange-500 p-5 rounded-xl mb-7 text-neutral-100 text-base">
+        {{ item.excerpt }}
+      </div>
+
+      <section *ngFor="let s of item.sections; let i = index" [id]="'sec-' + i" class="mb-7">
+        <h2 class="text-2xl font-extrabold mb-2.5">{{ s.heading }}</h2>
+        <p class="text-neutral-300 text-base leading-relaxed">{{ s.text }}</p>
+      </section>
+
+      <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5 mt-8 mb-5">
+        <div class="font-bold text-sm mb-3">الوسوم</div>
+        <div class="flex gap-2 flex-wrap mb-5">
+          <span *ngFor="let t of item.tags" class="bg-[#0a0a0a] border border-[#262626] text-neutral-300 px-3.5 py-1.5 rounded-full text-xs">#{{ t }}</span>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-[#262626]">
+          <span class="font-bold text-sm">شارك المقال</span>
+          <button type="button" (click)="copyLink()" class="bg-[#0a0a0a] border border-[#262626] hover:border-orange-500 text-white px-4 py-2 rounded-full text-xs font-semibold transition">
+            {{ copied ? 'تم نسخ الرابط ✓' : 'نسخ رابط المقال' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5 flex gap-4 items-center">
+        <img [src]="item.author.avatar" [alt]="item.author.name" class="w-16 h-16 rounded-full object-cover bg-neutral-800" />
+        <div>
+          <div class="text-xs text-orange-400 font-bold">كاتب المقال</div>
+          <div class="text-lg font-extrabold">{{ item.author.name }}</div>
+          <div class="text-neutral-400 text-sm">{{ item.author.bio }}</div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="sticky top-24 space-y-4">
+        <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5">
+          <h3 class="text-base font-bold mb-3">محتويات المقال</h3>
+          <div class="flex flex-col gap-1">
+            <a *ngFor="let s of item.sections; let i = index" [href]="'#sec-' + i" class="px-2.5 py-2 rounded-lg text-neutral-400 hover:bg-[#222] hover:text-orange-400 text-sm transition">
+              {{ i + 1 }}. {{ s.heading }}
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5 text-sm space-y-2.5">
+          <div class="flex justify-between">
+            <span class="text-neutral-400">وقت القراءة</span>
+            <span>{{ item.readTime }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-400">تاريخ النشر</span>
+            <span>{{ item.date }}</span>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-[#161616] to-[#1f140e] border border-[#262626] rounded-2xl p-5 text-center">
+          <h4 class="font-bold mb-1.5">لا تفوّت جديدنا</h4>
+          <p class="text-neutral-400 text-xs mb-4">تصفح المزيد من المقالات والدروس العملية في التصوير.</p>
+          <a routerLink="/blog" class="block w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-2.5 rounded-full font-bold text-sm">تصفح المزيد</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section *ngIf="rel.length > 0" class="py-14 px-5 border-t border-[#262626]">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-extrabold">مقالات قد تعجبك</h2>
+        <a routerLink="/blog" class="text-orange-400 text-sm font-bold hover:underline">عرض الكل ←</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <app-card-item *ngFor="let x of rel" [item]="x" mode="g"></app-card-item>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,38 @@
+<header class="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#262626]">
+  <div class="max-w-6xl mx-auto px-5 h-[76px] flex items-center justify-between gap-4">
+    <a routerLink="/" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      </div>
+      <div>
+        <div class="text-xl font-extrabold leading-tight">عدسة</div>
+        <div class="text-xs text-neutral-400">عالم التصوير الفوتوغرافي</div>
+      </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1.5 bg-[#161616] border border-[#262626] p-1.5 rounded-full">
+      <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="bg-gradient-to-r from-orange-500 to-orange-600 !text-white font-bold" class="px-5 py-2 rounded-full text-sm font-medium text-neutral-400 hover:text-white transition">الرئيسية</a>
+      <a routerLink="/blog" routerLinkActive="bg-gradient-to-r from-orange-500 to-orange-600 !text-white font-bold" class="px-5 py-2 rounded-full text-sm font-medium text-neutral-400 hover:text-white transition">المدونة</a>
+      <a routerLink="/about" routerLinkActive="bg-gradient-to-r from-orange-500 to-orange-600 !text-white font-bold" class="px-5 py-2 rounded-full text-sm font-medium text-neutral-400 hover:text-white transition">من نحن</a>
+    </nav>
+
+    <div class="hidden md:flex items-center gap-2.5">
+      <button type="button" (click)="goSearch()" aria-label="search" class="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-neutral-300 flex items-center justify-center hover:border-orange-500 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <a routerLink="/blog" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition">ابدأ القراءة</a>
+    </div>
+
+    <button type="button" (click)="open = !open" class="md:hidden bg-[#161616] border border-[#262626] text-white p-2 rounded-xl">
+      <svg *ngIf="!open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg *ngIf="open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <div *ngIf="open" class="md:hidden px-5 pb-5 pt-3 border-t border-[#262626] flex flex-col gap-2">
+    <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="bg-gradient-to-r from-orange-500 to-orange-600 !text-white font-bold" (click)="open = false" class="px-4 py-2 rounded-full text-sm text-neutral-400">الرئيسية</a>
+    <a routerLink="/blog" routerLinkActive="bg-gradient-to-r from-orange-500 to-orange-600 !text-white font-bold" (click)="open = false" class="px-4 py-2 rounded-full text-sm text-neutral-400">المدونة</a>
+    <a routerLink="/about" routerLinkActive="bg-gradient-to-r from-orange-500 to-orange-600 !text-white font-bold" (click)="open = false" class="px-4 py-2 rounded-full text-sm text-neutral-400">من نحن</a>
+    <a routerLink="/blog" (click)="open = false" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white py-2.5 rounded-full font-bold text-sm text-center mt-1">ابدأ القراءة</a>
+  </div>
+</header>

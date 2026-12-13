@@ -1,0 +1,118 @@
+<div>
+  <section class="hero-bg py-20 px-5 text-center">
+    <div class="max-w-6xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/35 text-orange-400 px-4 py-1.5 rounded-full text-xs font-bold mb-5">
+        مرحباً بك في عدسة
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-5">
+        اكتشف <span class="text-orange-500">فن</span> التصوير الفوتوغرافي
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-neutral-400 text-lg mb-7">
+        انغمس في أسرار المحترفين وتعلم تقنيات الإضاءة، التكوين، واختيار العدسات المناسبة لالتقاط صور لا تُنسى.
+      </p>
+
+      <div class="flex justify-center gap-3 flex-wrap mb-12">
+        <a routerLink="/blog" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition">
+          استكشف المقالات ←
+        </a>
+        <a routerLink="/about" class="bg-[#161616] border border-[#262626] text-white px-6 py-3 rounded-full font-semibold text-sm hover:border-orange-500 transition">
+          اعرف المزيد
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+        <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5">
+          <div class="text-2xl font-extrabold text-orange-400">+50</div>
+          <div class="text-xs text-neutral-400 mt-1">مقالة متخصصة</div>
+        </div>
+        <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5">
+          <div class="text-2xl font-extrabold text-orange-400">+10ألف</div>
+          <div class="text-xs text-neutral-400 mt-1">قارئ شهرياً</div>
+        </div>
+        <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5">
+          <div class="text-2xl font-extrabold text-orange-400">5</div>
+          <div class="text-xs text-neutral-400 mt-1">تصنيفات رئيسية</div>
+        </div>
+        <div class="bg-[#161616] border border-[#262626] rounded-2xl p-5">
+          <div class="text-2xl font-extrabold text-orange-400">6</div>
+          <div class="text-xs text-neutral-400 mt-1">كتاب محترفون</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-end justify-between gap-4 flex-wrap mb-8">
+        <div>
+          <div class="inline-block bg-orange-500/10 border border-orange-500/35 text-orange-400 px-3.5 py-1 rounded-full text-xs font-bold mb-2.5">مميز</div>
+          <h2 class="text-3xl font-extrabold">مقالات مختارة</h2>
+          <p class="text-neutral-400 text-sm mt-1">محتوى منتقى بعناية لتطوير مهاراتك في التصوير</p>
+        </div>
+        <a routerLink="/blog" class="text-orange-400 text-sm font-bold hover:underline">عرض الكل ←</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <app-card-item *ngFor="let x of featArr" [item]="x" mode="g"></app-card-item>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8">
+        <div class="inline-block bg-orange-500/10 border border-orange-500/35 text-orange-400 px-3.5 py-1 rounded-full text-xs font-bold mb-2.5">التصنيفات</div>
+        <h2 class="text-3xl font-extrabold">استكشف حسب الموضوع</h2>
+        <p class="text-neutral-400 text-sm mt-1">اختر المجال الذي تريد التعمق فيه اليوم</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <a *ngFor="let c of cats" [routerLink]="['/blog']" [queryParams]="{ category: c.name }" class="bg-[#161616] border border-[#262626] hover:border-orange-500 rounded-2xl p-5 text-center transition">
+          <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center font-bold text-lg">
+            ✦
+          </div>
+          <div class="font-bold text-base mb-1">{{ c.name }}</div>
+          <div class="text-neutral-400 text-xs">{{ c.count }} مقالات</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-end justify-between gap-4 flex-wrap mb-8">
+        <div>
+          <div class="inline-block bg-orange-500/10 border border-orange-500/35 text-orange-400 px-3.5 py-1 rounded-full text-xs font-bold mb-2.5">الأحدث</div>
+          <h2 class="text-3xl font-extrabold">أحدث المقالات</h2>
+          <p class="text-neutral-400 text-sm mt-1">تحديثات أسبوعية في عالم الكاميرات والتصوير</p>
+        </div>
+        <a routerLink="/blog" class="text-orange-400 text-sm font-bold hover:underline">عرض جميع المقالات ←</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <app-card-item *ngFor="let x of latestArr" [item]="x" mode="g"></app-card-item>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-gradient-to-br from-[#161616] to-[#1a120d] border border-[#262626] rounded-3xl py-12 px-6 text-center">
+        <h2 class="text-3xl font-extrabold mb-2.5">اشترك في نشرتنا الإخبارية</h2>
+        <p class="text-neutral-400 max-w-lg mx-auto text-sm">
+          احصل على أحدث الدروس والنصائح العملية مباشرة إلى بريدك الإلكتروني كل أسبوع.
+        </p>
+
+        <form (ngSubmit)="sendMail()" class="flex flex-col sm:flex-row max-w-md mx-auto mt-6 mb-3.5 gap-2.5">
+          <input type="email" [(ngModel)]="mail" name="mail" placeholder="أدخل بريدك الإلكتروني..." class="flex-1 bg-[#0a0a0a] border border-[#262626] text-white px-4 py-3 rounded-full text-sm outline-none focus:border-orange-500" />
+          <button type="submit" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-full font-bold text-sm">اشترك الآن</button>
+        </form>
+
+        <div *ngIf="ok" class="text-orange-400 font-bold text-sm mb-2">شكراً لاشتراكك معنا!</div>
+        <div class="text-neutral-500 text-xs">انضم لـ +10,000 مصور • بدون إزعاج • إلغاء الاشتراك في أي وقت</div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,69 @@
+<article *ngIf="mode === 'l'" class="bg-[#161616] border border-[#262626] hover:border-orange-500 rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[300px_1fr] transition">
+  <div class="relative min-h-[210px] bg-neutral-800">
+    <img [src]="item.image" [alt]="item.title" class="w-full h-full object-cover block" />
+    <span class="absolute top-3 right-3 bg-[#0a0a0a]/85 border border-[#333] text-orange-400 text-xs font-bold px-3 py-1 rounded-full">{{ item.category }}</span>
+    <span *ngIf="item.featured" class="absolute top-3 left-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full">مميز</span>
+  </div>
+
+  <div class="p-5 flex flex-col">
+    <div class="flex items-center gap-3 text-xs text-neutral-400 mb-2.5">
+      <span>{{ item.readTime }}</span>
+      <span>•</span>
+      <span>{{ item.date }}</span>
+    </div>
+
+    <h3 class="text-lg font-bold mb-2 leading-snug hover:text-orange-400 transition">
+      <a [routerLink]="['/blog', item.slug]">{{ item.title }}</a>
+    </h3>
+    <p class="text-neutral-400 text-sm mb-4 flex-1">{{ item.excerpt }}</p>
+
+    <div class="flex items-center justify-between pt-3.5 border-t border-[#262626]">
+      <div class="flex items-center gap-2.5">
+        <img [src]="item.author.avatar" [alt]="item.author.name" class="w-8 h-8 rounded-full object-cover bg-neutral-800" />
+        <div>
+          <div class="text-xs font-bold">{{ item.author.name }}</div>
+          <div class="text-[11px] text-neutral-400">{{ item.author.role }}</div>
+        </div>
+      </div>
+
+      <a [routerLink]="['/blog', item.slug]" class="text-orange-400 text-xs font-bold inline-flex items-center gap-1 hover:underline">
+        اقرأ المقال ←
+      </a>
+    </div>
+  </div>
+</article>
+
+<article *ngIf="mode !== 'l'" class="bg-[#161616] border border-[#262626] hover:border-orange-500 hover:-translate-y-1 rounded-2xl overflow-hidden flex flex-col transition duration-200">
+  <div class="relative h-[210px] bg-neutral-800 overflow-hidden">
+    <img [src]="item.image" [alt]="item.title" class="w-full h-full object-cover block" />
+    <span class="absolute top-3 right-3 bg-[#0a0a0a]/85 border border-[#333] text-orange-400 text-xs font-bold px-3 py-1 rounded-full">{{ item.category }}</span>
+    <span *ngIf="item.featured" class="absolute top-3 left-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full">مميز</span>
+  </div>
+
+  <div class="p-5 flex flex-col flex-1">
+    <div class="flex items-center gap-3 text-xs text-neutral-400 mb-2.5">
+      <span>{{ item.readTime }}</span>
+      <span>•</span>
+      <span>{{ item.date }}</span>
+    </div>
+
+    <h3 class="text-lg font-bold mb-2 leading-snug hover:text-orange-400 transition">
+      <a [routerLink]="['/blog', item.slug]">{{ item.title }}</a>
+    </h3>
+    <p class="text-neutral-400 text-sm mb-4 flex-1">{{ item.excerpt }}</p>
+
+    <div class="flex items-center justify-between pt-3.5 border-t border-[#262626]">
+      <div class="flex items-center gap-2.5">
+        <img [src]="item.author.avatar" [alt]="item.author.name" class="w-8 h-8 rounded-full object-cover bg-neutral-800" />
+        <div>
+          <div class="text-xs font-bold">{{ item.author.name }}</div>
+          <div class="text-[11px] text-neutral-400">{{ item.author.role }}</div>
+        </div>
+      </div>
+
+      <a [routerLink]="['/blog', item.slug]" class="text-orange-400 text-xs font-bold inline-flex items-center gap-1 hover:underline">
+        اقرأ المقال ←
+      </a>
+    </div>
+  </div>
+</article>

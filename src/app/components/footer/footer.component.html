@@ -1,0 +1,57 @@
+<footer class="border-t border-[#262626] bg-[#0d0d0d] pt-14 pb-7 mt-10">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-9">
+      <div>
+        <div class="flex items-center gap-3 mb-3.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <div>
+            <div class="text-xl font-extrabold leading-tight">عدسة</div>
+            <div class="text-xs text-neutral-400">عالم التصوير الفوتوغرافي</div>
+          </div>
+        </div>
+        <p class="text-neutral-400 text-sm leading-relaxed">
+          منصة عربية متخصصة في فنون التصوير الفوتوغرافي، الإضاءة، واختيار المعدات المناسبة لكل مصور.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-base mb-3.5">استكشف</h4>
+        <div class="flex flex-col gap-2 text-neutral-400 text-sm">
+          <a routerLink="/" class="hover:text-white transition">الرئيسية</a>
+          <a routerLink="/blog" class="hover:text-white transition">المدونة</a>
+          <a routerLink="/about" class="hover:text-white transition">من نحن</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-base mb-3.5">التصنيفات</h4>
+        <div class="flex flex-col gap-2 text-neutral-400 text-sm">
+          <a [routerLink]="['/blog']" [queryParams]="{ category: 'إضاءة' }" class="hover:text-white transition">إضاءة</a>
+          <a [routerLink]="['/blog']" [queryParams]="{ category: 'بورتريه' }" class="hover:text-white transition">بورتريه</a>
+          <a [routerLink]="['/blog']" [queryParams]="{ category: 'مناظر طبيعية' }" class="hover:text-white transition">مناظر طبيعية</a>
+          <a [routerLink]="['/blog']" [queryParams]="{ category: 'تقنيات' }" class="hover:text-white transition">تقنيات</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-base mb-3.5">ابقى على اطلاع</h4>
+        <p class="text-neutral-400 text-xs mb-3">اشترك ليصلك أحدث المقالات والنصائح الأسبوعية.</p>
+        <form (ngSubmit)="handleSub()" class="flex gap-2">
+          <input type="email" [(ngModel)]="mail" name="mail" placeholder="بريدك الإلكتروني" class="flex-1 min-w-0 bg-[#0a0a0a] border border-[#262626] text-white px-4 py-2.5 rounded-full text-sm outline-none focus:border-orange-500" />
+          <button type="submit" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-4 py-2.5 rounded-full font-bold text-sm">اشترك</button>
+        </form>
+        <div *ngIf="done" class="text-orange-400 text-xs mt-2">تم الاشتراك بنجاح</div>
+      </div>
+    </div>
+
+    <div class="border-t border-[#262626] pt-5 flex flex-wrap justify-between items-center gap-3 text-neutral-500 text-xs">
+      <div>© 2026 عدسة. جميع الحقوق محفوظة.</div>
+      <div class="flex gap-4">
+        <a routerLink="/privacy" class="hover:text-white transition">سياسة الخصوصية</a>
+        <a routerLink="/terms" class="hover:text-white transition">شروط الخدمة</a>
+      </div>
+    </div>
+  </div>
+</footer>
